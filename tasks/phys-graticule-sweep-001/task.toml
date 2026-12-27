@@ -10,7 +10,7 @@ keywords = ["vle", "multi-image", "simulation", "scope"]
 [metadata]
 benchmark = "Vision's Last Exam (VLE)"
 domain = "D01 Physical Sciences"
-capability = "I. Micro-Perception"
+capability = "III. Super-Decoding"
 modality = "multi_image"
 audio_removed = true
 image_count = 10
