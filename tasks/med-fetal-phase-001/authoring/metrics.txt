@@ -1,0 +1,16 @@
+F1, reference windows hit, predictions, reward / best setting
+text 130 bpm (0.109204, 70, 650, 0)
+metadata one per row (0.089286, 55, 600, 0)
+random phase per row (0.116883, 72, 600, 0)
+2D components ((0.10181, 45, 252, 0), '(0, 90)')
+raw ((0.246894, 159, 656, 0), '(20, 90, 1, 340)')
+PCA ((0.204429, 120, 542, 0), '(5, 45, 3, 400)')
+ICA ((0.355972, 228, 649, 0), '(20, 90, 2, 340)')
+local subtraction ((0.981761, 619, 629, 0), '(1, 400)')
+matched filter ((0.994458, 628, 631, 0), '(400, 0.3)')
+full (1.0, 632, 632, 1)
+median/p95/max ms [ 6.  8. 11.] maternal overlaps 52 max ms 11
+weakest chosen template response 0.2501250485082917 max RR step ms 29
+exclude first (1.0, 632, 632, 1)
+odd leads (1.0, 632, 632, 1)
+even leads (1.0, 632, 632, 1)

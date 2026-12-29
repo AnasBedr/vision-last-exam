@@ -1,0 +1,35 @@
+schema_version = "1.4"
+artifacts = ["/workspace/answer.json"]
+
+[task]
+name = "vle/med-fetal-phase-001"
+version = "1.0.0"
+description = "Recover fetal beat timing across maternal interference in four synchronous abdominal voltage rasters."
+keywords = ["fetal ECG", "biomedical instrumentation", "source separation"]
+
+[metadata]
+domain = "D02 Clinical Medicine"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+audio_removed = true
+image_count = 4
+image_resolution = "500x600"
+source_platform = "PhysioNet"
+source_id = "10.13026/C2RP4B r04"
+source_license = "ODC-By-1.0"
+face_policy = "strict_zero_face"
+reward_rule = "Exact length and all ordered times within 25 ms inclusive"
+
+[agent]
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 900
+cpus = 2
+memory_mb = 4096
+storage_mb = 8192
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 60
