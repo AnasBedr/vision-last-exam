@@ -107,7 +107,7 @@ harbor run -p tasks/<task-id> --agent oracle     # 须稳定获得 1.0
 harbor run -p tasks/<task-id> --agent nop        # 须稳定获得 0.0
 ```
 
-CI 还会向 `tests/test.sh` 输入畸形答案，判分脚本崩溃或给出 `1` 分时 PR 不通过。如需免 Docker 在本地运行同一组检查（`solve.sh` 与 `test.sh` 须支持 `VLE_WORKSPACE_DIR` / `VLE_LOG_DIR`，并已安装所需 Python 包）。检查冻结的 `v0.1` 任务时，请加上 `.github/workflows/ci.yml` 传入的 `--no-strict-*` 参数：
+CI 还会向 `tests/test.sh` 输入畸形答案，判分脚本崩溃或给出 `1` 分时 PR 不通过。对新任务，严格 I/O 检查还会测试答案文件缺失、非法 UTF-8 和（参考答案容器非空时）同类型空容器，使用最大有限 binary64 数值测试诊断计算，并检查每次调用都生成新的、可解析且数值有限的 `report.json` 与精确二值的 `reward.txt`，且不生成会覆盖奖励的 `reward.json`。冻结任务通过 `--no-strict-io-contract` 保留原有检查策略。如需免 Docker 在本地运行同一组检查（`solve.sh` 与 `test.sh` 须支持 `VLE_WORKSPACE_DIR` / `VLE_LOG_DIR`，并已安装所需 Python 包）。检查冻结的 `v0.1` 任务时，请加上 `.github/workflows/ci.yml` 传入的 `--no-strict-*` 参数：
 
 ```bash
 ws=$(mktemp -d) && cp -r tasks/<task-id>/environment/assets/. "$ws"

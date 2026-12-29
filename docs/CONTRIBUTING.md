@@ -107,7 +107,7 @@ harbor run -p tasks/<task-id> --agent oracle     # must score 1.0
 harbor run -p tasks/<task-id> --agent nop        # must score 0.0
 ```
 
-CI also feeds malformed answers to `tests/test.sh` and fails the PR if the verifier crashes or scores them `1`. To run the same probes without Docker (`solve.sh` and `test.sh` must honor `VLE_WORKSPACE_DIR` / `VLE_LOG_DIR`, and their Python packages must be installed). For a frozen `v0.1` task, add the `--no-strict-*` flags that `.github/workflows/ci.yml` passes:
+CI also feeds malformed answers to `tests/test.sh` and fails the PR if the verifier crashes or scores them `1`. For new tasks, the strict I/O contract additionally probes missing answers, invalid UTF-8 and empty correctly typed containers (when the oracle container is nonempty), stresses numerical diagnostics using the largest finite binary64 number, and checks every invocation produces a fresh, parseable, finite-number `report.json` and exactly binary `reward.txt` without an overriding `reward.json`. Frozen tasks retain the existing probe policy via `--no-strict-io-contract`. To run the same probes without Docker (`solve.sh` and `test.sh` must honor `VLE_WORKSPACE_DIR` / `VLE_LOG_DIR`, and their Python packages must be installed). For a frozen `v0.1` task, add the `--no-strict-*` flags that `.github/workflows/ci.yml` passes:
 
 ```bash
 ws=$(mktemp -d) && cp -r tasks/<task-id>/environment/assets/. "$ws"

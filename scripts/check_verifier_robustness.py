@@ -15,6 +15,10 @@ bugs before human review:
      (`"\\ud800"`, cannot be encoded as UTF-8 in report.json) and an integer too large for
      `float()` -> must exit 0 and write a 0/1 reward (enforced for new tasks via
      --strict-extreme-values).
+  6. Missing answer, invalid UTF-8 and empty correctly typed containers -> must exit 0
+     and write reward=0. Validate fresh diagnostic report.json and reject alternate
+     reward.json output and exact binary reward.txt; stress numerical diagnostics with the largest finite float
+     (enforced for new tasks via --strict-io-contract).
 
 Exit codes:
   0: all applicable probes passed
@@ -26,17 +30,19 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import subprocess
 import sys
 import tempfile
 import tomllib
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 EXIT_OK = 0
 EXIT_FAIL = 1
 EXIT_SKIPPED = 3
-KNOWN_LOG_OUTPUTS = ("reward.txt", "report.json", "judge.log")
+KNOWN_LOG_OUTPUTS = ("reward.txt", "reward.json", "report.json", "judge.log")
 
 
 def _read_reward(log_dir: Path) -> float | None:
@@ -59,6 +65,46 @@ def _clear_known_verifier_outputs(log_dir: Path) -> None:
         p = log_dir / name
         if p.is_file() or p.is_symlink():
             p.unlink()
+
+
+def _check_report_outputs(log_dir: Path) -> str | None:
+    """Check the documented verifier output contract, not its domain-specific scores."""
+    alternate = log_dir / "reward.json"
+    if alternate.exists() or alternate.is_symlink():
+        return "unexpected reward.json (Harbor prefers it to reward.txt)"
+    try:
+        reward = Decimal((log_dir / "reward.txt").read_text(encoding="utf-8").strip())
+        if not reward.is_finite() or reward not in (Decimal(0), Decimal(1)):
+            return "reward.txt is not exactly binary"
+    except (OSError, ValueError, InvalidOperation):
+        return "missing or invalid reward.txt"
+    report = log_dir / "report.json"
+
+    def reject_constant(token: str) -> object:
+        raise ValueError(f"non-JSON constant {token}")
+
+    def finite_float(token: str) -> float:
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError("non-finite report number")
+        return value
+
+    def unique_keys(pairs: list[tuple[str, object]]) -> dict:
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate report key")
+            result[key] = value
+        return result
+
+    try:
+        if not report.is_file():
+            return "missing report.json"
+        json.loads(report.read_text(encoding="utf-8"), parse_constant=reject_constant,
+                   parse_float=finite_float, object_pairs_hook=unique_keys)
+    except (OSError, ValueError, RecursionError) as exc:
+        return f"invalid report.json: {exc}"
+    return None
 
 
 def _load_task_timeouts(
@@ -89,6 +135,8 @@ def _run_verifier(
     workspace: Path,
     log_dir: Path,
     timeout_sec: int = 45,
+    *,
+    strict_io_contract: bool = False,
 ) -> tuple[int, float | None, str]:
     _clear_known_verifier_outputs(log_dir)
     env = dict(os.environ)
@@ -102,12 +150,17 @@ def _run_verifier(
             env=env,
             capture_output=True,
             text=True,
+            errors="replace",
             timeout=timeout_sec,
         )
     except subprocess.TimeoutExpired:
         return -1, None, f"timed out after {timeout_sec}s"
     rew = _read_reward(log_dir)
     out = ((proc.stdout or "") + "\n" + (proc.stderr or "")).strip()
+    if strict_io_contract and proc.returncode == 0:
+        contract_error = _check_report_outputs(log_dir)
+        if contract_error:
+            return proc.returncode, None, contract_error
     return proc.returncode, rew, out[-400:]
 
 
@@ -220,6 +273,25 @@ def build_extreme_value_payload(oracle_obj: object, kind: str) -> str | None:
     return json.dumps(mutated, ensure_ascii=False).replace(f'"{sentinel}"', literal, 1) + "\n"
 
 
+def build_finite_float_stress_payload(oracle_obj: object) -> str | None:
+    """Stress accumulated numerical diagnostics with finite, legal JSON numbers."""
+    changed = False
+
+    def walk(node: object) -> object:
+        nonlocal changed
+        if isinstance(node, (int, float)) and not isinstance(node, bool):
+            changed = True
+            return sys.float_info.max
+        if isinstance(node, dict):
+            return {key: walk(value) for key, value in node.items()}
+        if isinstance(node, list):
+            return [walk(value) for value in node]
+        return node
+
+    mutated = walk(oracle_obj)
+    return json.dumps(mutated, ensure_ascii=True, allow_nan=False) + "\n" if changed else None
+
+
 def build_nan_payload(oracle_obj: object) -> str | None:
     """Backward-compatible wrapper producing a `NaN` constant payload."""
     return build_constant_payload(oracle_obj, "NaN")
@@ -255,6 +327,7 @@ def run_robustness_checks_detailed(
     strict_duplicate_keys: bool = True,
     strict_nan: bool = True,
     strict_extreme_values: bool = True,
+    strict_io_contract: bool = True,
     verifier_timeout: int | None = None,
     oracle_timeout: int | None = None,
 ) -> tuple[str, list[str]]:
@@ -294,6 +367,7 @@ def run_robustness_checks_detailed(
                 env=env,
                 capture_output=True,
                 text=True,
+                errors="replace",
                 timeout=o_timeout,
             )
         except subprocess.TimeoutExpired:
@@ -309,26 +383,40 @@ def run_robustness_checks_detailed(
             print("[robustness] SKIP /workspace/answer.json not produced by oracle; skipping JSON probes.")
             return "skipped", []
 
-        oracle_text = answer_path.read_text(encoding="utf-8", errors="replace")
         try:
-            oracle_obj = json.loads(oracle_text)
-        except Exception:
+            oracle_obj = json.loads(answer_path.read_text(encoding="utf-8"))
+        except UnicodeError as exc:
+            if strict_io_contract:
+                return "failed", [f"oracle answer is not UTF-8: {exc}"]
+            print("[robustness] SKIP /workspace/answer.json is not JSON; skipping JSON probes.")
+            return "skipped", []
+        except (OSError, ValueError, RecursionError):
             print("[robustness] SKIP /workspace/answer.json is not JSON; skipping JSON probes.")
             return "skipped", []
 
         # Sanity check: oracle must score 1 before running negative probes.
-        rc_ora, rew_ora, out_ora = _run_verifier(test_sh, workspace, log_dir, timeout_sec=v_timeout)
+        rc_ora, rew_ora, out_ora = _run_verifier(
+            test_sh, workspace, log_dir, timeout_sec=v_timeout,
+            strict_io_contract=strict_io_contract,
+        )
         if rc_ora != 0 or rew_ora != 1.0:
             return "failed", [
                 f"oracle baseline did not score 1.0 before robustness probes (rc={rc_ora}, reward={rew_ora}): {out_ora}"
             ]
 
-        probes: list[tuple[str, str]] = [
+        probes: list[tuple[str, str | bytes | None]] = [
             ("empty_file", ""),
             ("malformed_json", "{invalid json\n"),
             ("null_root", "null\n"),
             ("wrong_root_type", "[]\n" if isinstance(oracle_obj, dict) else "{}\n"),
         ]
+        if strict_io_contract:
+            probes.extend([
+                ("missing_answer", None),
+                ("invalid_utf8", b'{"invalid":"\xff"}'),
+            ])
+            if isinstance(oracle_obj, (dict, list)) and oracle_obj:
+                probes.append(("empty_correct_container", "{}" if isinstance(oracle_obj, dict) else "[]"))
         if strict_nan:
             for pname, const in (
                 ("nan_constant", "NaN"),
@@ -356,9 +444,23 @@ def run_robustness_checks_detailed(
                     probes.append((pname, extreme))
                     no_crash_only.add(pname)
 
+        if strict_io_contract:
+            stress = build_finite_float_stress_payload(oracle_obj)
+            if stress is not None:
+                probes.append(("finite_float_stress", stress))
+                no_crash_only.add("finite_float_stress")
+
         for name, payload in probes:
-            answer_path.write_text(payload, encoding="utf-8")
-            rc, rew, out = _run_verifier(test_sh, workspace, log_dir, timeout_sec=v_timeout)
+            if payload is None:
+                answer_path.unlink(missing_ok=True)
+            elif isinstance(payload, bytes):
+                answer_path.write_bytes(payload)
+            else:
+                answer_path.write_text(payload, encoding="utf-8")
+            rc, rew, out = _run_verifier(
+                test_sh, workspace, log_dir, timeout_sec=v_timeout,
+                strict_io_contract=strict_io_contract,
+            )
             allowed, expected = ((0.0, 1.0), "0 or 1") if name in no_crash_only else ((0.0,), "0")
             if rc != 0 or rew not in allowed:
                 failures.append(
@@ -381,6 +483,7 @@ def run_robustness_checks(
     strict_duplicate_keys: bool = True,
     strict_nan: bool = True,
     strict_extreme_values: bool = True,
+    strict_io_contract: bool = True,
     verifier_timeout: int | None = None,
     oracle_timeout: int | None = None,
 ) -> list[str]:
@@ -392,6 +495,7 @@ def run_robustness_checks(
         strict_duplicate_keys=strict_duplicate_keys,
         strict_nan=strict_nan,
         strict_extreme_values=strict_extreme_values,
+        strict_io_contract=strict_io_contract,
         verifier_timeout=verifier_timeout,
         oracle_timeout=oracle_timeout,
     )
@@ -423,6 +527,12 @@ def main() -> int:
         default=True,
         help="Fail when an unpaired surrogate or an oversized integer crashes the verifier (default: true)",
     )
+    ap.add_argument(
+        "--strict-io-contract",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Check missing/invalid UTF-8/empty container answers, finite float stress and strict verifier output",
+    )
     args = ap.parse_args()
 
     status, failures = run_robustness_checks_detailed(
@@ -432,6 +542,7 @@ def main() -> int:
         strict_duplicate_keys=args.strict_duplicate_keys,
         strict_nan=args.strict_nan,
         strict_extreme_values=args.strict_extreme_values,
+        strict_io_contract=args.strict_io_contract,
         verifier_timeout=args.verifier_timeout,
         oracle_timeout=args.oracle_timeout,
     )

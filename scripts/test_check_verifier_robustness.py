@@ -63,21 +63,23 @@ def _make_task(
         'ws = Path(os.environ.get("VLE_WORKSPACE_DIR", "/workspace"))\n'
         'ld = Path(os.environ.get("VLE_LOG_DIR", "/logs/verifier"))\n'
         'ld.mkdir(parents=True, exist_ok=True)\n'
-        'raw = (ws / "answer.json").read_text(encoding="utf-8")\n'
     )
     if crash_malformed:
-        eval_code += f'data = json.loads(raw, object_pairs_hook=_hook{nan_arg})\n'
+        eval_code += f'raw = (ws / "answer.json").read_text(encoding="utf-8")\ndata = json.loads(raw, object_pairs_hook=_hook{nan_arg})\n'
     else:
         eval_code += (
             'try:\n'
+            f'    raw = (ws / "answer.json").read_text(encoding="utf-8")\n'
             f'    data = json.loads(raw, object_pairs_hook=_hook{nan_arg})\n'
             'except Exception:\n'
+            '    (ld / "report.json").write_text("{}")\n'
             '    (ld / "reward.txt").write_text("0\\n")\n'
             '    raise SystemExit(0)\n'
         )
     eval_code += (
         'ok = isinstance(data, dict) and data.get("value") == 42 and data.get("label") == "ok" '
         'and isinstance(data.get("nested"), dict) and data["nested"].get("k") == 7\n'
+        '(ld / "report.json").write_text("{}")\n'
         '(ld / "reward.txt").write_text("1\\n" if ok else "0\\n")\n'
     )
     (base / "tests" / "evaluate.py").write_text(eval_code, encoding="utf-8")
@@ -183,7 +185,7 @@ class VerifierRobustnessTests(unittest.TestCase):
     def test_extreme_value_crashes_are_caught_unless_disabled(self):
         cases = {
             "unpaired_surrogate": '(ld / "report.json").write_text(str(data.get("label")), encoding="utf-8")\n',
-            "huge_integer": 'float(data.get("value") if isinstance(data, dict) else 0)\n',
+            "huge_integer": 'float(data.get("value", 0) if isinstance(data, dict) else 0)\n',
         }
         for probe, line in cases.items():
             with self.subTest(probe=probe), tempfile.TemporaryDirectory() as td:
@@ -210,7 +212,7 @@ class VerifierRobustnessTests(unittest.TestCase):
             root = _make_task(Path(td) / "task")
             ev = root / "tests" / "evaluate.py"
             ev.write_text(
-                ev.read_text(encoding="utf-8").replace("try:\n", "assert raw, 'empty'\ntry:\n", 1), encoding="utf-8"
+                ev.read_text(encoding="utf-8").replace("try:\n", "if (ws / 'answer.json').is_file():\n    assert (ws / 'answer.json').stat().st_size, 'empty'\ntry:\n", 1), encoding="utf-8"
             )
             failures = cvr.run_robustness_checks(root, Path(td) / "ws", Path(td) / "logs")
             self.assertEqual(len(failures), 1, failures)
@@ -297,6 +299,107 @@ class VerifierRobustnessTests(unittest.TestCase):
             self.assertEqual(answer.read_bytes(), b"original")
             self.assertEqual(status, "failed")
             self.assertTrue(any("timed out" in f for f in failures), failures)
+
+
+    def test_finite_float_stress_catches_report_overflow(self):
+        values = cvr.build_finite_float_stress_payload({"x": [1, 2.3, True, "id"]})
+        self.assertEqual(json.loads(values), {"x": [sys.float_info.max, sys.float_info.max, True, "id"]})
+        self.assertIsNone(cvr.build_finite_float_stress_payload({"x": ["id", True]}))
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_task(Path(td) / "task")
+            ev = root / "tests" / "evaluate.py"
+            ev.write_text(ev.read_text().replace(
+                '(ld / "report.json").write_text("{}")\n(ld / "reward.txt")',
+                'values = []\n'
+                'if isinstance(data, dict) and isinstance(data.get("nested"), dict):\n'
+                '    values = [data.get("value"), data["nested"].get("k")]\n'
+                '(ld / "report.json").write_text(json.dumps({"sum": sum(v for v in values '
+                'if type(v) is float and math.isfinite(v))}))\n(ld / "reward.txt")'
+            ))
+            ws, ld = Path(td) / "ws", Path(td) / "logs"
+            self.assertEqual(cvr.run_robustness_checks(root, ws, ld, strict_io_contract=False), [])
+            failures = cvr.run_robustness_checks(root, ws, ld)
+            self.assertEqual(len(failures), 1, failures)
+            self.assertIn("[finite_float_stress]", failures[0])
+            self.assertIn("invalid report.json", failures[0])
+
+    def test_missing_and_undecodable_answers_are_probed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_task(Path(td) / "task")
+            ev = root / "tests" / "evaluate.py"
+            ev.write_text(ev.read_text().replace("except Exception:", "except (FileNotFoundError, UnicodeDecodeError):\n    raise\nexcept Exception:"), encoding="utf-8")
+            ws, ld = Path(td) / "ws", Path(td) / "logs"
+            self.assertEqual(cvr.run_robustness_checks(root, ws, ld, strict_io_contract=False), [])
+            failures = cvr.run_robustness_checks(root, ws, ld)
+            self.assertEqual(len(failures), 2, failures)
+            self.assertTrue(any("[missing_answer]" in f for f in failures))
+            self.assertTrue(any("[invalid_utf8]" in f for f in failures))
+
+    def test_empty_correct_container_is_probed(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_task(Path(td) / "task")
+            ev = root / "tests" / "evaluate.py"
+            ev.write_text(ev.read_text().replace("ok = ", "ok = data == {} or ", 1))
+            ws, ld = Path(td) / "ws", Path(td) / "logs"
+            self.assertEqual(cvr.run_robustness_checks(root, ws, ld, strict_io_contract=False), [])
+            failures = cvr.run_robustness_checks(root, ws, ld)
+            self.assertEqual(len(failures), 1, failures)
+            self.assertIn("[empty_correct_container]", failures[0])
+
+    def test_report_contract_and_legacy_opt_out(self):
+        def write(name, content):
+            return f"(ld / {name!r}).write_text({content!r})\n"
+
+        cases = {
+            "missing_report": ("", "missing report.json"),
+            "malformed_report": (write("report.json", "{"), "invalid report.json"),
+            "nonfinite_report": (write("report.json", '{"x": NaN}'), "invalid report.json"),
+            "overflow_report": (write("report.json", '{"x": 1e400}'), "invalid report.json"),
+            "duplicate_report": (write("report.json", '{"x": 1, "x": 2}'), "invalid report.json"),
+            "alternate_reward": (write("report.json", "{}") + write("reward.json", '{"reward": 0}'), "unexpected reward.json"),
+        }
+        for name, (line, expected) in cases.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as td:
+                root = _make_task(Path(td) / "task")
+                ev = root / "tests" / "evaluate.py"
+                ev.write_text(ev.read_text().replace('(ld / "report.json").write_text("{}")\n(ld / "reward.txt")', line + '(ld / "reward.txt")'))
+                ws, ld = Path(td) / "ws", Path(td) / "logs"
+                self.assertEqual(cvr.run_robustness_checks(root, ws, ld, strict_io_contract=False), [])
+                failures = cvr.run_robustness_checks(root, ws, ld)
+                self.assertEqual(len(failures), 1, failures)
+                self.assertIn(expected, failures[0])
+
+    def test_binary_reward_is_checked_before_float_rounding(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_task(Path(td) / "task")
+            ev = root / "tests" / "evaluate.py"
+            ev.write_text(ev.read_text().replace('"1\\n" if ok else "0\\n"',
+                                                '"1.00000000000000000001\\n" if ok else "0\\n"'))
+            ws, ld = Path(td) / "ws", Path(td) / "logs"
+            self.assertEqual(cvr.run_robustness_checks(root, ws, ld, strict_io_contract=False), [])
+            failures = cvr.run_robustness_checks(root, ws, ld)
+            self.assertEqual(len(failures), 1, failures)
+            self.assertIn("reward.txt is not exactly binary", failures[0])
+
+    def test_report_not_reused_between_probes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_task(Path(td) / "task")
+            ev = root / "tests" / "evaluate.py"
+            ev.write_text(ev.read_text().replace('    (ld / "report.json").write_text("{}")\n', ''))
+            ws, ld = Path(td) / "ws", Path(td) / "logs"
+            ld.mkdir()
+            (ld / "reward.json").write_text("{}")
+            failures = cvr.run_robustness_checks(root, ws, ld)
+            self.assertTrue(failures)
+            self.assertTrue(any("[malformed_json]" in f and "missing report.json" in f for f in failures))
+            self.assertFalse((ld / "reward.json").exists())
+
+    def test_non_utf8_subprocess_diagnostics_do_not_crash_runner(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = _make_task(Path(td) / "task")
+            for path in (root / "solution" / "solve.sh", root / "tests" / "test.sh"):
+                path.write_text(path.read_text() + "printf '\\377' >&2\n")
+            self.assertEqual(cvr.run_robustness_checks(root, Path(td) / "ws", Path(td) / "logs"), [])
 
 
 if __name__ == "__main__":
