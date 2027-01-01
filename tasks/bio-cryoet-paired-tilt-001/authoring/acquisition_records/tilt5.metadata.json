@@ -1,0 +1,513 @@
+{
+    "acceleration_voltage": 300000,
+    "pixel_spacing": 2.1,
+    "spherical_aberration_constant": 2.7,
+    "is_aligned": false,
+    "camera": {
+        "manufacturer": "Gatan",
+        "model": "K3",
+        "acquire_mode": "superresolution"
+    },
+    "microscope": {
+        "manufacturer": "TFS",
+        "model": "Titan Krios"
+    },
+    "microscope_optical_setup": {
+        "energy_filter": "Quantum LS"
+    },
+    "data_acquisition_software": "SerialEM",
+    "related_empiar_entry": "EMPIAR-10304",
+    "tilt_alignment_software": "AreTomo3",
+    "tilt_axis": -184.5,
+    "tilt_range": {
+        "min": -60.0,
+        "max": 60.0
+    },
+    "tilt_step": 3.0,
+    "tilting_scheme": "dose-symmetric",
+    "total_flux": 123.0,
+    "tilt_series_quality": 5,
+    "scales": [
+        {
+            "z": 41,
+            "y": 5760,
+            "x": 4092
+        },
+        {
+            "z": 41,
+            "y": 2880,
+            "x": 2046
+        },
+        {
+            "z": 41,
+            "y": 1440,
+            "x": 1023
+        }
+    ],
+    "size": {
+        "z": 41,
+        "y": 5760,
+        "x": 4092
+    },
+    "omezarr_dir": "10497/tilt5/TiltSeries/100/tilt5.zarr",
+    "mrc_file": "10497/tilt5/TiltSeries/100/tilt5.mrc",
+    "run_name": "tilt5",
+    "frames_count": 1,
+    "per_section_parameter": [
+        {
+            "z_index": 0,
+            "frame_acquisition_order": 0,
+            "raw_angle": -60.0,
+            "astigmatic_angle": -10.0,
+            "cross_correlation": 0.0331,
+            "major_defocus": 16073.19,
+            "max_resolution": 53.76,
+            "minor_defocus": 15881.47,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 1,
+            "frame_acquisition_order": 1,
+            "raw_angle": -57.0,
+            "astigmatic_angle": -28.0,
+            "cross_correlation": 0.2694,
+            "major_defocus": 22302.43,
+            "max_resolution": 7.9644,
+            "minor_defocus": 21214.51,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 2,
+            "frame_acquisition_order": 2,
+            "raw_angle": -54.0,
+            "astigmatic_angle": -4.0,
+            "cross_correlation": 0.2458,
+            "major_defocus": 23008.46,
+            "max_resolution": 8.96,
+            "minor_defocus": 21624.83,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 3,
+            "frame_acquisition_order": 3,
+            "raw_angle": -51.0,
+            "astigmatic_angle": 72.0,
+            "cross_correlation": 0.2229,
+            "major_defocus": 22004.73,
+            "max_resolution": 10.4388,
+            "minor_defocus": 20889.48,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 4,
+            "frame_acquisition_order": 4,
+            "raw_angle": -48.0,
+            "astigmatic_angle": 9.0,
+            "cross_correlation": 0.2579,
+            "major_defocus": 22140.38,
+            "max_resolution": 7.2649,
+            "minor_defocus": 21314.73,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 5,
+            "frame_acquisition_order": 5,
+            "raw_angle": -45.0,
+            "astigmatic_angle": 46.0,
+            "cross_correlation": 0.2279,
+            "major_defocus": 21742.51,
+            "max_resolution": 8.4,
+            "minor_defocus": 20931.7,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 6,
+            "frame_acquisition_order": 6,
+            "raw_angle": -42.0,
+            "astigmatic_angle": -10.0,
+            "cross_correlation": 0.2616,
+            "major_defocus": 21908.0,
+            "max_resolution": 32.5818,
+            "minor_defocus": 21646.67,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 7,
+            "frame_acquisition_order": 7,
+            "raw_angle": -39.0,
+            "astigmatic_angle": 76.0,
+            "cross_correlation": 0.1732,
+            "major_defocus": 22830.53,
+            "max_resolution": 31.6235,
+            "minor_defocus": 20614.82,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 8,
+            "frame_acquisition_order": 8,
+            "raw_angle": -36.0,
+            "astigmatic_angle": 26.0,
+            "cross_correlation": 0.2375,
+            "major_defocus": 22420.26,
+            "max_resolution": 33.6,
+            "minor_defocus": 21584.17,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 9,
+            "frame_acquisition_order": 9,
+            "raw_angle": -33.0,
+            "astigmatic_angle": 93.0,
+            "cross_correlation": 0.192,
+            "major_defocus": 22104.06,
+            "max_resolution": 9.9556,
+            "minor_defocus": 21110.14,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 10,
+            "frame_acquisition_order": 10,
+            "raw_angle": -30.0,
+            "astigmatic_angle": 79.0,
+            "cross_correlation": 0.2101,
+            "major_defocus": 21922.57,
+            "max_resolution": 17.3419,
+            "minor_defocus": 21232.09,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 11,
+            "frame_acquisition_order": 11,
+            "raw_angle": -27.0,
+            "astigmatic_angle": 19.0,
+            "cross_correlation": 0.2275,
+            "major_defocus": 21597.66,
+            "max_resolution": 33.6,
+            "minor_defocus": 21127.68,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 12,
+            "frame_acquisition_order": 12,
+            "raw_angle": -24.0,
+            "astigmatic_angle": 57.0,
+            "cross_correlation": 0.1891,
+            "major_defocus": 21220.56,
+            "max_resolution": 21.504,
+            "minor_defocus": 20104.78,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 13,
+            "frame_acquisition_order": 13,
+            "raw_angle": -21.0,
+            "astigmatic_angle": -2.0,
+            "cross_correlation": 0.2352,
+            "major_defocus": 20965.9,
+            "max_resolution": 8.671,
+            "minor_defocus": 20509.68,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 14,
+            "frame_acquisition_order": 14,
+            "raw_angle": -18.0,
+            "astigmatic_angle": 9.0,
+            "cross_correlation": 0.2216,
+            "major_defocus": 20867.73,
+            "max_resolution": 9.1119,
+            "minor_defocus": 20577.62,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 15,
+            "frame_acquisition_order": 15,
+            "raw_angle": -15.0,
+            "astigmatic_angle": 54.0,
+            "cross_correlation": 0.2443,
+            "major_defocus": 20978.01,
+            "max_resolution": 8.4,
+            "minor_defocus": 20727.79,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 16,
+            "frame_acquisition_order": 16,
+            "raw_angle": -12.0,
+            "astigmatic_angle": -2.0,
+            "cross_correlation": 0.2705,
+            "major_defocus": 21370.3,
+            "max_resolution": 8.1455,
+            "minor_defocus": 20905.28,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 17,
+            "frame_acquisition_order": 17,
+            "raw_angle": -9.0,
+            "astigmatic_angle": 9.0,
+            "cross_correlation": 0.2715,
+            "major_defocus": 21471.93,
+            "max_resolution": 7.6255,
+            "minor_defocus": 21173.41,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 18,
+            "frame_acquisition_order": 18,
+            "raw_angle": -6.0,
+            "astigmatic_angle": -18.0,
+            "cross_correlation": 0.279,
+            "major_defocus": 21566.2,
+            "max_resolution": 8.0842,
+            "minor_defocus": 21139.14,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 19,
+            "frame_acquisition_order": 19,
+            "raw_angle": -3.0,
+            "astigmatic_angle": -34.0,
+            "cross_correlation": 0.2723,
+            "major_defocus": 21132.93,
+            "max_resolution": 10.9714,
+            "minor_defocus": 20922.65,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 20,
+            "frame_acquisition_order": 20,
+            "raw_angle": 0.0,
+            "astigmatic_angle": -4.0,
+            "cross_correlation": 0.27,
+            "major_defocus": 21290.24,
+            "max_resolution": 9.6,
+            "minor_defocus": 20785.33,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 21,
+            "frame_acquisition_order": 21,
+            "raw_angle": 3.0,
+            "astigmatic_angle": 1.0,
+            "cross_correlation": 0.2973,
+            "major_defocus": 20848.37,
+            "max_resolution": 9.515,
+            "minor_defocus": 20517.44,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 22,
+            "frame_acquisition_order": 22,
+            "raw_angle": 6.0,
+            "astigmatic_angle": -18.0,
+            "cross_correlation": 0.3092,
+            "major_defocus": 20737.05,
+            "max_resolution": 7.9644,
+            "minor_defocus": 20448.75,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 23,
+            "frame_acquisition_order": 23,
+            "raw_angle": 9.0,
+            "astigmatic_angle": 8.0,
+            "cross_correlation": 0.3033,
+            "major_defocus": 20910.41,
+            "max_resolution": 7.1205,
+            "minor_defocus": 20455.39,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 24,
+            "frame_acquisition_order": 24,
+            "raw_angle": 12.0,
+            "astigmatic_angle": 38.0,
+            "cross_correlation": 0.292,
+            "major_defocus": 21023.93,
+            "max_resolution": 7.4152,
+            "minor_defocus": 20731.64,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 25,
+            "frame_acquisition_order": 25,
+            "raw_angle": 15.0,
+            "astigmatic_angle": 19.0,
+            "cross_correlation": 0.2925,
+            "major_defocus": 21776.91,
+            "max_resolution": 8.1455,
+            "minor_defocus": 21388.43,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 26,
+            "frame_acquisition_order": 26,
+            "raw_angle": 18.0,
+            "astigmatic_angle": 92.0,
+            "cross_correlation": 0.2883,
+            "major_defocus": 22034.09,
+            "max_resolution": 8.1455,
+            "minor_defocus": 21641.02,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 27,
+            "frame_acquisition_order": 27,
+            "raw_angle": 21.0,
+            "astigmatic_angle": 32.0,
+            "cross_correlation": 0.2588,
+            "major_defocus": 22523.83,
+            "max_resolution": 12.2182,
+            "minor_defocus": 21770.83,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 28,
+            "frame_acquisition_order": 28,
+            "raw_angle": 24.0,
+            "astigmatic_angle": 0.0,
+            "cross_correlation": 0.2812,
+            "major_defocus": 22057.56,
+            "max_resolution": 21.9429,
+            "minor_defocus": 22057.56,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 29,
+            "frame_acquisition_order": 29,
+            "raw_angle": 27.0,
+            "astigmatic_angle": 98.0,
+            "cross_correlation": 0.1838,
+            "major_defocus": 21952.48,
+            "max_resolution": 35.84,
+            "minor_defocus": 19742.63,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 30,
+            "frame_acquisition_order": 30,
+            "raw_angle": 30.0,
+            "astigmatic_angle": 90.0,
+            "cross_correlation": 0.2457,
+            "major_defocus": 21507.29,
+            "max_resolution": 9.7745,
+            "minor_defocus": 20788.28,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 31,
+            "frame_acquisition_order": 31,
+            "raw_angle": 33.0,
+            "astigmatic_angle": 6.0,
+            "cross_correlation": 0.271,
+            "major_defocus": 21247.51,
+            "max_resolution": 32.5818,
+            "minor_defocus": 20578.29,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 32,
+            "frame_acquisition_order": 32,
+            "raw_angle": 36.0,
+            "astigmatic_angle": 107.0,
+            "cross_correlation": 0.1975,
+            "major_defocus": 21262.14,
+            "max_resolution": 9.1897,
+            "minor_defocus": 19903.67,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 33,
+            "frame_acquisition_order": 33,
+            "raw_angle": 39.0,
+            "astigmatic_angle": 93.0,
+            "cross_correlation": 0.2141,
+            "major_defocus": 21980.72,
+            "max_resolution": 14.7288,
+            "minor_defocus": 21034.39,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 34,
+            "frame_acquisition_order": 34,
+            "raw_angle": 42.0,
+            "astigmatic_angle": 33.0,
+            "cross_correlation": 0.2647,
+            "major_defocus": 22281.31,
+            "max_resolution": 7.9059,
+            "minor_defocus": 21752.9,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 35,
+            "frame_acquisition_order": 35,
+            "raw_angle": 45.0,
+            "astigmatic_angle": 104.0,
+            "cross_correlation": 0.2131,
+            "major_defocus": 22115.42,
+            "max_resolution": 9.7745,
+            "minor_defocus": 20619.69,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 36,
+            "frame_acquisition_order": 36,
+            "raw_angle": 48.0,
+            "astigmatic_angle": 49.0,
+            "cross_correlation": 0.1885,
+            "major_defocus": 22565.41,
+            "max_resolution": 33.6,
+            "minor_defocus": 20539.48,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 37,
+            "frame_acquisition_order": 37,
+            "raw_angle": 51.0,
+            "astigmatic_angle": 90.0,
+            "cross_correlation": 0.183,
+            "major_defocus": 22575.53,
+            "max_resolution": 10.5412,
+            "minor_defocus": 20507.54,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 38,
+            "frame_acquisition_order": 38,
+            "raw_angle": 54.0,
+            "astigmatic_angle": 84.0,
+            "cross_correlation": 0.2036,
+            "major_defocus": 22182.03,
+            "max_resolution": 10.4388,
+            "minor_defocus": 20931.72,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 39,
+            "frame_acquisition_order": 39,
+            "raw_angle": 57.0,
+            "astigmatic_angle": 33.0,
+            "cross_correlation": 0.2273,
+            "major_defocus": 20864.51,
+            "max_resolution": 9.0353,
+            "minor_defocus": 20369.7,
+            "phase_shift": 0.0
+        },
+        {
+            "z_index": 40,
+            "frame_acquisition_order": 40,
+            "raw_angle": 60.0,
+            "astigmatic_angle": 33.0,
+            "cross_correlation": 0.2396,
+            "major_defocus": 20864.51,
+            "max_resolution": 10.8606,
+            "minor_defocus": 20369.7,
+            "phase_shift": 0.0
+        }
+    ],
+    "raw_tlt_path": "10497/tilt5/TiltSeries/100/tilt5.rawtlt",
+    "ctf_path": "10497/tilt5/TiltSeries/100/tilt5_CTFFIND_ctf.txt",
+    "deposition_id": 10354,
+    "last_updated_at": 1783637823
+}

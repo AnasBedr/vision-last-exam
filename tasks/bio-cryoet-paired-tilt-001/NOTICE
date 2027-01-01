@@ -1,0 +1,14 @@
+Third-party experimental images: CryoET Data Portal dataset 10497, runs tilt2, tilt4, tilt5 and tilt6,
+related EMPIAR-10304, purified E. coli 70S ribosomes, fast-incremental
+single-exposure dose-symmetric tilted acquisition. The source dataset is
+made available under CC0-1.0 by the CryoET Data Portal.
+Dataset: https://cryoetdataportal.czscience.com/datasets/10497
+Source archive: https://www.ebi.ac.uk/empiar/EMPIAR-10304/
+Data license: https://registry.opendata.aws/cryoet-data-portal/
+Raw images accessed from the public CryoET Data Portal AWS S3 bucket.
+Modified: fixed-position tile extraction, linear per-montage 8-bit intensity
+quantization, identical-histogram contrast normalization, lossless PNG serialization, anonymization and label shuffling.
+No new observations were synthesized.
+Original acquisition: Eisenstein F, Danev R, Pilhofer M. Improved applicability and robustness of fast cryo-electron tomography data acquisition. Journal of Structural Biology (2019). Dataset DOI: 10.6019/EMPIAR-10304.
+Please cite the original investigators and the CryoET Data Portal
+(Nature Methods 21, 2200–2202 (2024), DOI: 10.1038/s41592-024-02477-2).

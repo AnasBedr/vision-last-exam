@@ -1,0 +1,311 @@
+{
+  "dataset": "10497",
+  "related_empiar": "EMPIAR-10304",
+  "license": "CC0-1.0",
+  "instrument_records": {
+    "2": {
+      "angle_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt2/TiltSeries/100/tilt2.rawtlt",
+      "metadata_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt2/TiltSeries/100/tiltseries_metadata.json",
+      "angle_sha256": "21d7a6d1f51d1109606840c97bc5ccb5d82e03bf7c4a4aa5a99bcf70d7874060",
+      "metadata_sha256": "3ccc85cc744456e932738b6caa4ca8c0768988a44592e1daeb376df4145fe310"
+    },
+    "4": {
+      "angle_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt4/TiltSeries/100/tilt4.rawtlt",
+      "metadata_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt4/TiltSeries/100/tiltseries_metadata.json",
+      "angle_sha256": "21d7a6d1f51d1109606840c97bc5ccb5d82e03bf7c4a4aa5a99bcf70d7874060",
+      "metadata_sha256": "a1870bf6dd4736588408cbba0635c46c36b86a8cae9b8795b839eab930d65fbd"
+    },
+    "5": {
+      "angle_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt5/TiltSeries/100/tilt5.rawtlt",
+      "metadata_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt5/TiltSeries/100/tiltseries_metadata.json",
+      "angle_sha256": "21d7a6d1f51d1109606840c97bc5ccb5d82e03bf7c4a4aa5a99bcf70d7874060",
+      "metadata_sha256": "3d9d64dbacde9fe314757e2a1d1661e3711b6a23a9ba91506bdefd07f5aadf9b"
+    },
+    "6": {
+      "angle_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt6/TiltSeries/100/tilt6.rawtlt",
+      "metadata_url": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt6/TiltSeries/100/tiltseries_metadata.json",
+      "angle_sha256": "21d7a6d1f51d1109606840c97bc5ccb5d82e03bf7c4a4aa5a99bcf70d7874060",
+      "metadata_sha256": "52c2286eb37db70692eaa0fbc5c02bc5f81b2644083e99fa3cca89653dbd7204"
+    }
+  },
+  "selection_protocol": "Final near-normal paired protocol precommitted before retrieving the six low-angle sections: use runs tilt4, tilt5, tilt6 (prior pilot used different high-angle sections only). Magnitudes 3,6,9 are consecutive actual stage intervals; assign via fixed SHA-seeded shuffle, retrieve both signed tilts of each field. No final field dropped/replaced after fits. Same +30 calibration from tilt2 and same physical 2x4 detector patch grid as high-angle pair pilot.",
+  "contrast_normalization": "Per-montage linear 0.02/99.98-percentile 8bit rendering then label-seeded randomized tie ordering of equal intensities and monotonic rank map to exact common uniform 256-bin histogram. No changes to ordering of unequal quantized intensity values. Encode PNG compress_level=0; identical lengths, metadata-stripped.",
+  "selection_shuffle_seed_phrase": "cryoet near-normal paired stage protocol precommitted 2027-01-01",
+  "field_label_shuffle_seed_phrase": "near normal paired field label shuffle 2027-01-01",
+  "sign_label_shuffle_seed_phrase": "near normal paired sign label shuffle a/b/c",
+  "image_manifest": {
+    "field_a_01": {
+      "run": 4,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt4/TiltSeries/100/tilt4.zarr/0/",
+      "recorded_nominal_angle_deg": -6,
+      "sha256_png": "455cae65aa309d86eec8c2f1dbc23185229ec51cefd703510aeffd48708483ed",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 4,
+        "angle": -6,
+        "z": 18,
+        "sha256_chunks": {
+          "18/1/0": "681717e683f862a6283479ee7c45585c5a48a8ddb662e4c77135cec6341bd9a2",
+          "18/1/1": "173ba85720c98bcde03a0ce4663b8a7cc890311ee3e865869f3dffec9ce6f70c",
+          "18/1/2": "1390cfa5c00c18f6c077d8e77be67b86e9d8682ec1b683a8c85e2d394cd5c216",
+          "18/1/3": "902870deea302069a2ccafb1aa5c5bb3f1fd78855bb666055609ab8f0bea0b8d",
+          "18/3/0": "aa2d4e54525fc39ba7b2c4b971778674a3898e3d673521e9ebda1a77f3fd2cd1",
+          "18/3/1": "77e280d789a32d0c2cd45ea43221ac0233fa9dbde61fc491d2cc96e8212c5c4e",
+          "18/3/2": "2a1e18200bf1ebe85d95e0d4d9c2c35717323da5e334b55e773040be058078b6",
+          "18/3/3": "ccf96d5e62e985457287a684c3133c296bc96a71b317766505db5680d236ceea",
+          "18/4/0": "698f7011890be7c56e366e294013d8234fbf538b0355f43fa1e05229c8f18bc6",
+          "18/4/1": "3111db9dd7876a38727ebdcec31a05fe0a256612c65b470f807724126e032396",
+          "18/4/2": "b0d596207f03e4784d179871a1d7cdd91520332467c73c5f42dce03575348376",
+          "18/4/3": "3701fb686992956fa1a78e7b3ab97f92369bdedb6b28cf75e6a2d32c49e732e3"
+        },
+        "lo": -4.0,
+        "hi": 733.0,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    },
+    "field_a_02": {
+      "run": 4,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt4/TiltSeries/100/tilt4.zarr/0/",
+      "recorded_nominal_angle_deg": 6,
+      "sha256_png": "b2b76ddb123cac5ccb788d8678a4acf93fc7831074b744655fc5f2d85bbfcb39",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 4,
+        "angle": 6,
+        "z": 22,
+        "sha256_chunks": {
+          "22/1/0": "1b35c48744246656fb328ebaa9cf50e2bedeacbee13ab53d8cc02e25584c8599",
+          "22/1/1": "9a1447874da4419ebd9b6137eb2bb590bb8088364dd20dc487fd827b577b1dd3",
+          "22/1/2": "3b1884c4bd6aa0cf21db20567202fba5bb96b269d5ea1e7faffce7a50c2f37ec",
+          "22/1/3": "abf83337b4d828cc26d8dd3157398ab76dfe2dca692fbb55e4ef4edb3202dc8f",
+          "22/3/0": "d26a3fcda7c768fefc08793202f1b5e6ad9d8cbe7e0fd64bbbfb8ff2be26064d",
+          "22/3/1": "d15037faf149a93abe0f66168b968be88277e60ac6109e30f58119a6b6c33f6d",
+          "22/3/2": "cdaf07e700c9fb061a5755beeec6611a76a1d81c13187af04f525bd9556ece81",
+          "22/3/3": "2cfc3aa158405fbfcb127e9a861e466c8058ad5ed2a353ab03297e9367c37575",
+          "22/4/0": "320d55b3e4871d5d17888e7e738c4813216d4e5b32dcb9db40366c7d80d45017",
+          "22/4/1": "088a1ab3e0cd919d7320c3db5e3910ed0ec9e6ed9a4f593e3467db41580f76ed",
+          "22/4/2": "29280974a51d0151e66a5a46d5460c83f44183bd1acfbacd0e1246bffd60a016",
+          "22/4/3": "3b4ab520b50c13d39660b4e2d34533623996a1f38ed82e7bd08e5a1bfc5dc751"
+        },
+        "lo": -4.0,
+        "hi": 720.0,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    },
+    "field_b_01": {
+      "run": 5,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt5/TiltSeries/100/tilt5.zarr/0/",
+      "recorded_nominal_angle_deg": 9,
+      "sha256_png": "92691502355bcc969305ba26bf7d89d1afc61c4b69fb5f40895fab806b94431a",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 5,
+        "angle": 9,
+        "z": 23,
+        "sha256_chunks": {
+          "23/1/0": "6abc881d882a8b6d6c92aa96f06cf7c21e0fc6f1557fa0b1e1fccc1bcd7b3e4a",
+          "23/1/1": "d662255a7a93ce9bc65a67cdef09113711d12191ea24d6febfef4900c490e640",
+          "23/1/2": "8cc110c93101849ca028fdef919d90aa81c3b639f20e043c49209571a6e1ef9d",
+          "23/1/3": "d60b6fd0533121d242bfe311bd5d7e9a6c0d822c90bc0bc4f39a635a1fc93f34",
+          "23/3/0": "140a3ec3b50af29ee3212691e03e91c6480f2779e6d3a410a8f789153667a943",
+          "23/3/1": "8c9d154a97e7a5e280ae6e81080de15a8a4b59272102bba1904165e77c8a3868",
+          "23/3/2": "165f74e26b99e5cc0c110de96f30bec9ab3857adb358537acd1dedc56e45fcde",
+          "23/3/3": "989ff9d3d7ebc6dd0eb13432da2af2609a8d9fa0993ef391d30da5f2291e9b16",
+          "23/4/0": "6bcd1ca593d3d78b81a74f34d05e5f16d725b2de02fdfb70280042dc24b26344",
+          "23/4/1": "37320cb05204f4bf1275f82fbc3c6bbee3d42fc548cddb45eb5c8679e4903bc1",
+          "23/4/2": "c9598db33dff6d0692801f109c1de4146ffd6bb9d0861d19a6a46ab8e31e6aad",
+          "23/4/3": "c2a7b2987d2b4013848661deea8c648ea7c0a4163c57663b66dcd89af58f4791"
+        },
+        "lo": -1.0,
+        "hi": 734.0,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    },
+    "field_b_02": {
+      "run": 5,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt5/TiltSeries/100/tilt5.zarr/0/",
+      "recorded_nominal_angle_deg": -9,
+      "sha256_png": "5b2bdb5900e34fb324170acab095bf8ae895accaea5769b926acebd7f1ac0690",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 5,
+        "angle": -9,
+        "z": 17,
+        "sha256_chunks": {
+          "17/1/0": "11aa794590f628f7ff272e1e873dd76257f6040d1ea9183f83548428ba87e550",
+          "17/1/1": "7893529b9ab0219b2dc0b78d515c1cb85a1e134629facbf685f0f2a2b8ac4ce7",
+          "17/1/2": "3d7e28c0e5c4b0c4dfbce001e3dcb0a2a28865f61a700b3393232c9f355b47a6",
+          "17/1/3": "aeb41d165520e0e14786e5044bb4bde53fe7fb9c435eb7e2ae0a9a39da7759b7",
+          "17/3/0": "c1c59768fb367ad450936548ce06e66a2dc34e81bf099495b0e9009f818ea059",
+          "17/3/1": "add34cc69e1eb1e5a8027f9db0df70ab3e7e6c8a255d41e550e9a92ffffe095d",
+          "17/3/2": "a15a7b6ecb7860ad11e7d09e72d78c1febf5ecd914540ece7025fb8947f440f2",
+          "17/3/3": "1fc19a3227bbf2444e422ddaf1a953d18b6f82066ed42400bae789218326a998",
+          "17/4/0": "ec866cd5b235779623121171cb31586260a76e91effab9bc0bab1040be876d52",
+          "17/4/1": "817ca94e7debc0f5b5d245aa5d0e421bd3ecdf7c2ff70d1622f000692c355f66",
+          "17/4/2": "a95c6428e5ddf2e365be3044e66ff5df940f7c23c35b1dff0f0610802d2a9390",
+          "17/4/3": "60ad16cf2838dedf464263a06f39320b0c2fa98d004bb8ba5bc4209b60ddd189"
+        },
+        "lo": -4.0,
+        "hi": 718.286600000225,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    },
+    "field_c_01": {
+      "run": 6,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt6/TiltSeries/100/tilt6.zarr/0/",
+      "recorded_nominal_angle_deg": -3,
+      "sha256_png": "6a4673c35b3f7a1fcf432e06fa19df0ab34411daa57807b221cab756a02d7891",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 6,
+        "angle": -3,
+        "z": 19,
+        "sha256_chunks": {
+          "19/1/0": "48e0b7c3b28dfb587856f62058a88ecc5ecfa6370726b8a910b7b374ebe82a20",
+          "19/1/1": "1c89a82fa51adce15accdf8db822d5d6ee98d78f991ecce3e94501c8b08e3eca",
+          "19/1/2": "727260038366b20d4835409578427c5ceb36cb2b2880d55419d189eb0967ac72",
+          "19/1/3": "0877caf61d49e2ab9feab83b1079f825c50b51673e659e277297246f167d690b",
+          "19/3/0": "24c533a1ac5d267d8676c2233da0efab9fc28dafe94bfb9e72a76c5398f25924",
+          "19/3/1": "4ae2041d9662121d4cb7f3c4a0a1b993e11a02e6515de5b8c6e5d46b1f296a7a",
+          "19/3/2": "0e8a1e8003b021162b11d346a1a7a7b1ae6cbc714e67ab67b55eb32f8cb13218",
+          "19/3/3": "595724474d5d38ddfbf0bbc603ec96c504943131a54a7f5da54d198d3727ea72",
+          "19/4/0": "1ab2871f5562e343f6b3a26f797f30bbc4158be1194522084b3ae6706036c594",
+          "19/4/1": "49680978e4707713fa46291acd6b3dd3ac14efc401c2ca5a0d443db5e80818c6",
+          "19/4/2": "638c6d40009cdb57cc6f7a3e0625ca26b866ef60405a2022e3d52cae7cc0d2f9",
+          "19/4/3": "7b01d5971242a4593027af7440f0a86e1628f9e66e368893db41ad59959cbf36"
+        },
+        "lo": -6.0,
+        "hi": 715.0,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    },
+    "field_c_02": {
+      "run": 6,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt6/TiltSeries/100/tilt6.zarr/0/",
+      "recorded_nominal_angle_deg": 3,
+      "sha256_png": "3d35a1f578a020d20280687c60a999f0657ac890a20c7062f3f40434ec7e4455",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 6,
+        "angle": 3,
+        "z": 21,
+        "sha256_chunks": {
+          "21/1/0": "bba2dbfe0bf1f631e336b974f5cb152c32e13294c4feeb7f2b273e8f0fd3df5c",
+          "21/1/1": "fa23966e6315e2ba7e20e990f50511da30c24baf11423ac32bf105de80cd4cbe",
+          "21/1/2": "f1548ca3f41b4382e39f096733211d1fadf83d72e502d5660f5fc485ea13978b",
+          "21/1/3": "6c9eb1ad610df388f799b3441010ebaed7457219b8bf117669c0b5a1eee5c31e",
+          "21/3/0": "03593009801775b2d709d98823f702f9c413fa280b9e63422c1dff633784b625",
+          "21/3/1": "a8fd9911325dacd887f3d35578aecdef257dd770083b02e1ce8008a5a59e062b",
+          "21/3/2": "354b0e28b5d2c63b56402f0ab2fa7a56ae78b87bb5494316322f7597be286b16",
+          "21/3/3": "29b1990fc59d0389ca6ab5884df0c61789a8a32f820c6e65d1aeaaf711e76739",
+          "21/4/0": "1f495920f3d908c0fe06db13cc0d51e6f69566e38d34c31a85219196078ec8c1",
+          "21/4/1": "651f8723cff56bd70f0b4f76562bf2db4beb750b7c2393af0919fb9afb7adb9f",
+          "21/4/2": "509f17794b2198abec825a8cc6287f570847dbded9d490e43c214ae8f981e443",
+          "21/4/3": "a1fa5940085f60022f22b9c2e3b89d098260912e26758703f889851a0ed57187"
+        },
+        "lo": -7.0,
+        "hi": 725.0,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    },
+    "reference_positive": {
+      "run": 2,
+      "source_prefix": "https://cryoet-data-portal-public.s3.amazonaws.com/10497/tilt2/TiltSeries/100/tilt2.zarr/0/",
+      "recorded_nominal_angle_deg": 30,
+      "sha256_png": "910804c681d56160d951f537804f373ba67cd59694d97429edc82143af84b3cd",
+      "png_bytes": 4336515,
+      "tile_generation": {
+        "run": 2,
+        "angle": 30,
+        "z": 30,
+        "sha256_chunks": {
+          "30/1/0": "c563efcbe42313b1443b68aa4bb47e80416573b8d90a12822c453303151edac6",
+          "30/1/1": "f6c8f62f331a30ead1c794632344d26664377e3a72640fb83a91e5803a3dd14c",
+          "30/1/2": "228afef0a4939108746dbb9b923334364aca32a831bfc0ecc0a61796207e0af2",
+          "30/1/3": "8ae931df13027d1a8b194709811575256de30c8702c826a1e65d7c6e2a555cfe",
+          "30/3/0": "1f6dc0700a5138c7023e6b492873d33ada95aa669162cc981d3f79a137323e68",
+          "30/3/1": "84e5d30f51dc274caad0c3585060db71b3a6ca67e54a8ce7a8b90e3ddd9192f9",
+          "30/3/2": "0e9d4890a98ab28a996ab43ae3b85bc3db69265ea928aeff6e50216cecdbe64e",
+          "30/3/3": "fa9bcc91e7dc53d06f943e54055c8303d372f8ee277bc8d1b64dbedbd74cc2aa",
+          "30/4/0": "2389e7339ca62086853e32b24906b91e22116f577eb8ee80dbdfb4628007ad78",
+          "30/4/1": "e6b10cd4b3fd158062db148b1a1c3cad0767c9394f051b71ce58f3117674181e",
+          "30/4/2": "0fa64009b157118ba3bc2f83497e87416f731f862d9947205b6c8ca6de0dc513",
+          "30/4/3": "d4a57d3ca2182059302e2aa2d7fd05a242346d2c7bf5997a55b8e14c7d051722"
+        },
+        "lo": -7.0,
+        "hi": 724.0,
+        "ys": [
+          1280,
+          3712
+        ],
+        "xs": [
+          128,
+          1152,
+          2176,
+          3200
+        ],
+        "size": 736
+      }
+    }
+  }
+}

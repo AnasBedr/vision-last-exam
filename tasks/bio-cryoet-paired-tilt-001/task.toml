@@ -1,0 +1,41 @@
+schema_version = "1.4"
+
+artifacts = [
+    { source = "/workspace/answer.json", destination = "answer.json" },
+]
+
+[task]
+name = "vle/bio-cryoet-paired-tilt-001"
+version = "0.1.0"
+description = "Recover paired near-normal signed cryo-ET microscope tilt labels from spatially varying contrast transfer in real low-dose electron micrographs"
+keywords = ["vle", "cryo-et", "micro-perception", "electron-microscopy", "contrast-transfer", "provenance"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "CryoET Data Portal"
+source_id = "10497/tilt2, tilt4, tilt5, tilt6 (EMPIAR-10304)"
+source_license = "CC0-1.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 7
+image_resolution = "2944x1472"
+reward_rule = "binary {0, 1}; exact 6/6 signed-pair bijection to the acquisition angle record; count correct reported separately"
+
+[agent]
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 4096
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 60
+environment_mode = "shared"
+user = "root"
